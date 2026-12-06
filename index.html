@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>GamePilot AI</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./icon.svg">
+</head>
+
+<body>
+  <header>
+    <h1>GamePilot AI</h1>
+    <p>Ton assistant gaming</p>
+    <button id="installButton" hidden>
+      Installer GamePilot AI
+    </button>
+    <p id="installMessage"></p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Compte connecté</h2>
+      <p>Connecte tes plateformes préférées.</p>
+      <div class="platforms">
+        <button data-platform="Steam">Steam</button>
+        <button data-platform="Epic Games">Epic Games</button>
+        <button data-platform="Xbox">Xbox</button>
+        <button data-platform="PlayStation">PlayStation</button>
+      </div>
+      <p id="account-status">Aucun compte connecté.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Message du chat</h2>
+      <div id="chat" aria-live="polite">
+        <p class="bot">GamePilot AI : Bonjour !</p>
+      </div>
+      <form id="chat-form">
+        <input id="chat-input" placeholder="Ton message..." required>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mode Gaming</h2>
+      <input id="game-search" placeholder="Rechercher un jeu...">
+      <div id="games" class="games"></div>
+      <p id="selected-game">Aucun jeu sélectionné.</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+
+  <script>
+    let installPrompt;
+
+    const installButton =
+      document.getElementById("installButton");
+
+    const installMessage =
+      document.getElementById("installMessage");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+
+      installPrompt.prompt();
+      const result = await installPrompt.userChoice;
+
+      installMessage.textContent =
+        result.outcome === "accepted"
+          ? "Installation acceptée."
+          : "Installation annulée.";
+
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installMessage.textContent =
+        "GamePilot AI est installé !";
+      installButton.hidden = true;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error(error));
+      });
+    }
+  </script>
+</body>
+</html>
