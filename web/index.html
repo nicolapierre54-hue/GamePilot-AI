@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="GamePilot AI, ton assistant gaming.">
+  <title>GamePilot AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <header>
+    <h1>GamePilot AI</h1>
+    <p>Ton assistant gaming</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Compte connecté</h2>
+      <p>Connecte tes plateformes préférées.</p>
+      <div class="platforms">
+        <button data-platform="Steam">Steam</button>
+        <button data-platform="Epic Games">Epic Games</button>
+        <button data-platform="Xbox">Xbox</button>
+        <button data-platform="PlayStation">PlayStation</button>
+      </div>
+      <p id="account-status">Aucun compte connecté.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Message du chat</h2>
+      <div id="chat" aria-live="polite">
+        <p class="bot">GamePilot AI : Bonjour ! Quel jeu veux-tu découvrir ?</p>
+      </div>
+      <form id="chat-form">
+        <input id="chat-input" type="text"
+          placeholder="Écris ton message..." autocomplete="off" required>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mode Gaming</h2>
+      <input id="game-search" type="search"
+        placeholder="Rechercher un jeu...">
+      <div id="games" class="games"></div>
+      <p id="selected-game">Aucun jeu sélectionné.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>GamePilot AI — Version de démonstration</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
